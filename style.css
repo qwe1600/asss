@@ -1402,3 +1402,40 @@ body.privacy-hidden #app {
     box-shadow: 0 0 0 1px rgba(0,0,0,.04);
   }
 }
+
+/* Полностью белый фон приложения */
+html,
+body {
+    background: #ffffff !important;
+}
+
+#app {
+    background: #ffffff !important;
+}
+
+.screen {
+    background: #ffffff !important;
+}
+
+.image-screen-container {
+    background: #ffffff !important;
+}
+
+.gray-bg {
+    background: #ffffff !important;
+}
+
+/* Убираем серые разделители */
+.services-grid {
+    border-bottom-color: #ffffff !important;
+}
+
+.secondary-grid {
+    border-top-color: #ffffff !important;
+}
+
+/* Белая нижняя панель на iPhone */
+.bottom-nav {
+    background: #ffffff !important;
+    padding-bottom: env(safe-area-inset-bottom);
+}
