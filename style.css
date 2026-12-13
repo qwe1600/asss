@@ -1430,10 +1430,6 @@ body {
     border-bottom-color: #ffffff !important;
 }
 
-.secondary-grid {
-    border-top-color: #ffffff !important;
-}
-
 /* Белая нижняя панель на iPhone */
 .bottom-nav {
     background: #ffffff !important;
