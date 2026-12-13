@@ -1,0 +1,399 @@
+<!DOCTYPE html><html lang="ru"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Kaspi">
+  <link rel="apple-touch-icon" href="images/icon-180.png">
+  <link rel="apple-touch-startup-image" href="icon-512.png">
+
+  <title>Kaspi.kz</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+</head>
+
+<body>
+  <div id="privacyOverlay" class="privacy-overlay"></div>
+  <!-- Main App Container -->
+  <div id="app">
+
+    <!-- Screen 1: Home (Photo 3) -->
+    <section id="screen-home" class="screen main-screen active">
+      <div class="image-screen-container">
+        <img src="menu.png" class="screen-image" alt="Menu">
+        <!-- Кнопка поверх Госуслуг -->
+        <div id="btn-goto-gov-overlay" class="gov-overlay-btn"></div>
+      </div>
+    </section>
+
+    <!-- Screen 2: Gov Services (Photo 2) -->
+    <section id="screen-gov" class="screen">
+      <div class="image-screen-container">
+        <div class="page-back-arrow" onclick="goBack()"></div>
+        <img src="gos.png" class="screen-image" alt="Gov Services">
+        <!-- Кнопки документов -->
+        <div id="btn-goto-docs-overlay" class="docs-overlay-btn" aria-label="Удостоверение личности"></div>
+        <div id="btn-goto-docs-passport-overlay" class="docs-passport-overlay-btn" aria-label="Паспорт гражданина РК"></div>
+      </div>
+    </section>
+
+    <!-- Screen 3: Digital Documents (Photo 1) -->
+    <section id="screen-docs" class="screen">
+      <div class="image-screen-container">
+        <div class="page-back-arrow" onclick="goBack()"></div>
+        <img src="doc.png" class="screen-image" alt="Digital Documents">
+        <!-- Кнопка Удостоверение личности -->
+        <div id="btn-goto-id-overlay" class="id-overlay-btn"></div>
+      </div>
+    </section>
+
+    <!-- Screen 4: ID Card (Provided) -->
+    <section id="screen-id" class="screen">
+      <div class="header">
+        <div class="page-back-arrow" onclick="goBack()"></div>
+        <div class="header-title">Удостоверение личности</div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="doc">Документ</button>
+        <button class="tab" data-tab="req">Реквизиты</button>
+      </div>
+
+      <section id="doc" class="sub-screen active">
+        <div class="photo-area">
+          <button id="uploadBtn" class="upload-btn">Загрузить фото</button>
+          <input type="file" id="photo" accept="image/*" hidden="">
+          <div id="preview"></div>
+        </div>
+
+        <div class="actions">
+          <button class="primary" id="showQrBtn">
+            <span class="btn-icon qr"></span>
+            <span>Предъявить документ</span>
+          </button>
+
+          <button class="outline">
+            <span class="btn-icon share"></span>
+            <span>Отправить документ</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="req" class="sub-screen">
+        <div class="form">
+          <div class="field">
+            <label>ФИО</label>
+            <div class="copy-field">
+              <input id="fio" type="text" class="field-text" placeholder="Официальный Telegram – @yeahwww">
+              <button class="copy-btn" data-copy="fio"></button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>ИИН</label>
+            <div class="copy-field">
+              <input id="iin" type="text" class="field-text" placeholder="Официальный Telegram – @yeahwww">
+              <button class="copy-btn" data-copy="iin"></button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Дата рождения</label>
+            <div class="copy-field">
+              <input id="birth" type="text" class="field-text">
+              <button class="copy-btn" data-copy="birth"></button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Номер документа</label>
+            <div class="copy-field">
+              <input id="docnum" type="text" class="field-text">
+              <button class="copy-btn" data-copy="docnum"></button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Дата выдачи</label>
+            <div class="copy-field">
+              <input id="issued" type="text" class="field-text">
+              <button class="copy-btn" data-copy="issued"></button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Срок действия</label>
+            <div class="copy-field">
+              <input id="expiry" type="text" class="field-text">
+              <button class="copy-btn" data-copy="expiry"></button>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="outline" id="shareReqBtn">
+              <span class="btn-icon share"></span>
+              <span>Отправить реквизиты</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+  </div>
+
+
+  <!-- QR Modal -->
+  <div id="qrModal" class="qr-modal">
+    <div class="qr-sheet">
+      <div class="qr-header">
+        <div class="qr-title">Удостоверение личности</div>
+        <button class="qr-close" id="closeQr">×</button>
+      </div>
+
+      <div class="qr-content">
+        <div class="qr-text">Покажите QR-код сотруднику</div>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&amp;data=yeahwww" class="qr-image" alt="QR-код">
+        <div class="qr-subtext">или скажите код</div>
+        <div class="qr-code">983517</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Keep transparent click zones aligned with the actual rendered image,
+      // even when the viewport is taller/shorter than the phone screenshot.
+      const syncImageContainers = () => {
+        document.querySelectorAll('.image-screen-container').forEach(container => {
+          const img = container.querySelector('.screen-image');
+          if (!img) return;
+          const applyHeight = () => {
+            if (img.naturalWidth && img.naturalHeight) {
+              const renderedHeight = img.getBoundingClientRect().height;
+              if (renderedHeight > 0) container.style.height = `${renderedHeight}px`;
+            }
+          };
+          if (img.complete) applyHeight();
+          else img.addEventListener('load', applyHeight, { once: true });
+        });
+      };
+
+      syncImageContainers();
+      window.addEventListener('resize', syncImageContainers, { passive: true });
+      window.addEventListener('orientationchange', () => setTimeout(syncImageContainers, 100), { passive: true });
+      function showScreen(screenId, push = true) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(screenId).classList.add('active');
+        window.scrollTo(0, 0);
+
+        if (push) {
+          history.pushState({ screenId }, '', '#' + screenId);
+        }
+      }
+
+      window.goBack = function () {
+        if (history.state && history.state.screenId !== 'screen-home') {
+          history.back();
+        } else {
+          showScreen('screen-home');
+        }
+      };
+
+      // Handle browser back button and gestures
+      window.onpopstate = function (event) {
+        if (event.state && event.state.screenId) {
+          showScreen(event.state.screenId, false);
+        } else {
+          showScreen('screen-home', false);
+        }
+      };
+
+      // Initialize home state
+      if (!history.state) {
+        history.replaceState({ screenId: 'screen-home' }, '', '#screen-home');
+      }
+
+      document.getElementById('btn-goto-gov-overlay')?.addEventListener('click', () => showScreen('screen-gov'));
+      document.getElementById('btn-goto-docs-overlay')?.addEventListener('click', () => showScreen('screen-docs'));
+      document.getElementById('btn-goto-docs-passport-overlay')?.addEventListener('click', () => showScreen('screen-docs'));
+      document.getElementById('btn-goto-id-overlay')?.addEventListener('click', () => showScreen('screen-id'));
+
+
+      document.querySelectorAll('.back-btn').forEach(btn => {
+        btn.addEventListener('click', () => goBack());
+      });
+
+      // ID Card Tab logic
+      document.querySelectorAll('.tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.sub-screen').forEach(s => s.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById(btn.dataset.tab).classList.add('active');
+        });
+      });
+
+      // Fields and Local Storage
+      const fields = ['fio', 'iin', 'birth', 'docnum', 'issued', 'expiry'];
+      fields.forEach(id => {
+        const input = document.getElementById(id);
+        if (!input) return;
+        input.value = localStorage.getItem(id) || '';
+        input.addEventListener('input', () => {
+          localStorage.setItem(id, input.value);
+        });
+      });
+
+      // Photo Upload logic with Persistence
+      const uploadBtn = document.getElementById('uploadBtn');
+      const photoInput = document.getElementById('photo');
+      const preview = document.getElementById('preview');
+
+      // Load saved photo
+      const savedPhoto = localStorage.getItem('id_card_photo');
+      if (savedPhoto && preview) {
+        preview.innerHTML = `<img src="${savedPhoto}" style="width:100%;border-radius:14px;">`;
+        if (uploadBtn) uploadBtn.style.display = 'none';
+      }
+
+      if (uploadBtn) {
+        uploadBtn.addEventListener('click', () => photoInput.click());
+        photoInput.addEventListener('change', () => {
+          const file = photoInput.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = e => {
+            const base64 = e.target.result;
+            preview.innerHTML = `<img src="${base64}" style="width:100%;border-radius:14px;">`;
+            uploadBtn.style.display = 'none';
+            try {
+              localStorage.setItem('id_card_photo', base64);
+            } catch (err) {
+              console.error('Photo too large to save', err);
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // QR Modal logic
+      const showBtn = document.getElementById('showQrBtn');
+      const modal = document.getElementById('qrModal');
+      const closeBtn = document.getElementById('closeQr');
+
+      if (showBtn) {
+        showBtn.addEventListener('click', () => modal.classList.add('show'));
+        closeBtn.addEventListener('click', () => modal.classList.remove('show'));
+        modal.addEventListener('click', e => {
+          if (e.target === modal) modal.classList.remove('show');
+        });
+      }
+
+      // Copy buttons
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.copy-btn');
+        if (!btn) return;
+        const inputId = btn.dataset.copy;
+        const input = document.getElementById(inputId);
+        if (!input) return;
+        navigator.clipboard.writeText(input.value || '');
+        btn.style.opacity = '0.5';
+        setTimeout(() => { btn.style.opacity = '1'; }, 300);
+      });
+
+      // Share logic
+      const shareReqBtn = document.getElementById('shareReqBtn');
+      if (shareReqBtn) {
+        shareReqBtn.addEventListener('click', () => {
+          const data = {
+            fio: document.getElementById('fio')?.value || '',
+            iin: document.getElementById('iin')?.value || '',
+            birth: document.getElementById('birth')?.value || '',
+            docnum: document.getElementById('docnum')?.value || '',
+            issued: document.getElementById('issued')?.value || '',
+            expiry: document.getElementById('expiry')?.value || ''
+          };
+          const text = `Удостоверение личности\n\nФИО: ${data.fio}\nИИН: ${data.iin}\nДата рождения: ${data.birth}\nНомер документа: ${data.docnum}\nДата выдачи: ${data.issued}\nСрок действия: ${data.expiry}`;
+          if (navigator.share) {
+            navigator.share({ title: 'Реквизиты документа', text });
+          } else {
+            navigator.clipboard.writeText(text);
+            alert('Реквизиты скопированы');
+          }
+        });
+      }
+      // Privacy Screen / Screenshot Prevention Logic
+      const privacyOverlay = document.getElementById('privacyOverlay');
+      let isPrivacyActive = false;
+
+      const enablePrivacy = () => {
+        if (!isPrivacyActive) {
+          privacyOverlay.classList.add('active');
+          document.body.classList.add('privacy-hidden');
+          isPrivacyActive = true;
+        }
+      };
+
+      const disablePrivacy = () => {
+        if (isPrivacyActive) {
+          privacyOverlay.classList.remove('active');
+          document.body.classList.remove('privacy-hidden');
+          isPrivacyActive = false;
+        }
+      };
+
+      // Primary events for App Switcher (Task Manager) protection
+      window.addEventListener('blur', enablePrivacy);
+      window.addEventListener('focus', disablePrivacy);
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') enablePrivacy();
+        else if (!document.hidden) disablePrivacy();
+      });
+
+      // Older iOS / Safari events
+      window.addEventListener('pagehide', enablePrivacy);
+      window.addEventListener('pageshow', disablePrivacy);
+
+      // Webkit specific for older devices
+      document.addEventListener('webkitvisibilitychange', () => {
+        if (document.webkitVisibilityState === 'hidden') enablePrivacy();
+      });
+
+      // Detection of system pause (often happens during screenshot)
+      let lastTime = performance.now();
+      const checkPause = () => {
+        const currentTime = performance.now();
+        const diff = currentTime - lastTime;
+
+        // If the gap is too large (> 100ms), the system likely paused execution
+        // (could be a screenshot, screen lock, or switching apps)
+        if (diff > 100) {
+          // We can't prevent the first frame, but we can make subsequent 
+          // screenshots or screen recording frames black.
+          enablePrivacy();
+          setTimeout(disablePrivacy, 200);
+        }
+
+        lastTime = currentTime;
+        requestAnimationFrame(checkPause);
+      };
+      requestAnimationFrame(checkPause);
+
+      // Desktop shortcuts
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'PrintScreen' || (e.ctrlKey && e.key === 'p')) {
+          enablePrivacy();
+          setTimeout(disablePrivacy, 1000);
+        }
+      });
+
+      // Aggressive: prevent context menu which is sometimes used for screen grabs
+      window.addEventListener('contextmenu', (e) => e.preventDefault());
+    });
+  </script>
+</body>
+</html>
